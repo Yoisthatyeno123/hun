@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hound.wtf - Premium Scripts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            color: #fff;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        body * {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        .address-text {
+            flex: 1;
+            padding: 20px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #dc143c;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            word-break: break-all;
+            color: #fff;
+            user-select: text;
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+        }
+
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #fff;
+            font-size: 1em;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        header {
+            background: linear-gradient(135deg, #dc143c 0%, #8b0000 100%);
+            padding: 25px 0;
+            box-shadow: 0 4px 20px rgba(220, 20, 60, 0.3);
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 0 20px rgba(220, 20, 60, 0.5);
+            background: #dc143c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo {
+            font-size: 36px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        nav a {
+            margin-left: 40px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #dc143c 0%, #fff 50%, #dc143c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero p {
+            font-size: 24px;
+            color: #ccc;
+        }
+
+        .animated-logo {
+            font-size: 96px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(220, 20, 60, 0.8), 0 0 40px rgba(220, 20, 60, 0.5);
+            animation: pulse 2s ease-in-out infinite, glow 2s ease-in-out infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(220, 20, 60, 0.8), 0 0 40px rgba(220, 20, 60, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(220, 20, 60, 1), 0 0 60px rgba(220, 20, 60, 0.8), 0 0 90px rgba(220, 20, 60, 0.5);
+            }
+        }
+
+        .merry-christmas {
+            font-size: 48px;
+            font-weight: bold;
+            color: #dc143c;
+            text-shadow: 0 0 10px rgba(220, 20, 60, 0.8), 0 4px 8px rgba(0, 0, 0, 0.5);
+            animation: twinkle 1.5s ease-in-out infinite;
+            letter-spacing: 3px;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 1;
+                text-shadow: 0 0 10px rgba(220, 20, 60, 0.8), 0 4px 8px rgba(0, 0, 0, 0.5);
+            }
+            50% {
+                opacity: 0.8;
+                text-shadow: 0 0 20px rgba(220, 20, 60, 1), 0 0 30px rgba(255, 255, 255, 0.5), 0 4px 8px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.1) 0%, rgba(139, 0, 0, 0.1) 100%);
+            border: 2px solid #dc143c;
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            pointer-events: none;
+        }
+
+        .product-card:hover::before {
+            left: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(220, 20, 60, 0.4);
+            border-color: #fff;
+        }
+
+        .product-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            border: 3px solid #dc143c;
+            box-shadow: 0 0 30px rgba(220, 20, 60, 0.5);
+            background: #dc143c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .product-card h3 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #dc143c;
+            text-align: center;
+        }
+
+        .product-price {
+            font-size: 48px;
+            font-weight: bold;
+            color: #fff;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .product-features {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .product-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(220, 20, 60, 0.3);
+            color: #ccc;
+        }
+
+        .product-features li:before {
+            content: "✓ ";
+            color: #dc143c;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #dc143c 0%, #8b0000 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 20px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(220, 20, 60, 0.5);
+        }
+
+        .payment-section {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.05) 0%, rgba(139, 0, 0, 0.05) 100%);
+            border: 2px solid #dc143c;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 700px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .payment-section.show {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .payment-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 36px;
+            color: #dc143c;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .payment-btn {
+            padding: 30px;
+            border: 2px solid rgba(220, 20, 60, 0.5);
+            border-radius: 15px;
+            background: rgba(10, 10, 10, 0.8);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .payment-btn:hover {
+            border-color: #dc143c;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(220, 20, 60, 0.3);
+        }
+
+        .payment-btn.active {
+            border-color: #fff;
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.2) 0%, rgba(139, 0, 0, 0.2) 100%);
+        }
+
+        .payment-btn svg {
+            width: 60px;
+            height: 60px;
+        }
+
+        .payment-btn span {
+            font-weight: 700;
+            font-size: 20px;
+            color: #fff;
+        }
+
+        .address-container {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background: rgba(220, 20, 60, 0.1);
+            border-radius: 15px;
+            border: 2px solid #dc143c;
+        }
+
+        .address-container.show {
+            display: block;
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .address-label {
+            font-weight: 700;
+            color: #dc143c;
+            margin-bottom: 15px;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .address-box {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .address-text {
+            flex: 1;
+            padding: 20px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #dc143c;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            word-break: break-all;
+            color: #fff;
+        }
+
+        .copy-btn {
+            padding: 20px 30px;
+            background: linear-gradient(135deg, #dc143c 0%, #8b0000 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .proceed-btn {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, #fff 0%, #dc143c 100%);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .proceed-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.3);
+        }
+
+        .back-btn {
+            display: block;
+            margin: 30px auto 0;
+            padding: 15px 40px;
+            background: transparent;
+            color: #fff;
+            border: 2px solid #dc143c;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #dc143c;
+        }
+
+        .whitelist-box {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.2) 0%, rgba(139, 0, 0, 0.2) 100%);
+            border-radius: 12px;
+            border: 2px solid #dc143c;
+        }
+
+        .whitelist-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .whitelist-text {
+            font-size: 16px;
+            color: #ccc;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .discord-link {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            color: #999;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #dc143c 0%, #8b0000 100%);
+            padding: 30px;
+            text-align: center;
+            color: #fff;
+            margin-top: 80px;
+        }
+
+        #home, #products {
+            scroll-margin-top: 100px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 40px; }
+            .animated-logo { font-size: 48px; }
+            .merry-christmas { font-size: 32px; }
+            .products-grid { grid-template-columns: 1fr; }
+            .payment-methods { grid-template-columns: 1fr; }
+            .address-box { flex-direction: column; }
+            .copy-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="snowflakes" id="snowflakes"></div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-img">H</div>
+                <div class="logo">Hound.wtf</div>
+            </div>
+            <nav>
+                <a href="javascript:void(0)" onclick="showHome()">Home</a>
+                <a href="javascript:void(0)" onclick="showProducts()">Products</a>
+                <a href="javascript:void(0)" onclick="redirectToSupport()">Support</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="home">
+            <div class="hero">
+                <div class="animated-logo">Hound.wtf</div>
+                <div class="merry-christmas">Merry Christmas</div>
+                <p style="margin-top: 40px;">Premium Scripts - Secure Crypto Payments</p>
+            </div>
+        </div>
+
+        <div id="products">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">E</div>
+                    <h3>External</h3>
+                    <div class="product-price">$10</div>
+                    <ul class="product-features">
+                        <li>Premium External Features</li>
+                        <li>Instant Delivery</li>
+                        <li>24/7 Support</li>
+                        <li>Regular Updates</li>
+                        <li>Lifetime Access</li>
+                    </ul>
+                    <button class="buy-btn" onclick="showPayment('external', 10)">Buy Now</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">S</div>
+                    <h3>Script Package</h3>
+                    <div class="product-price">$15</div>
+                    <ul class="product-features">
+                        <li>Advanced Script Features</li>
+                        <li>Priority Support</li>
+                        <li>Custom Configuration</li>
+                        <li>Free Updates</li>
+                        <li>Exclusive Access</li>
+                    </ul>
+                    <button class="buy-btn" onclick="showPayment('script', 15)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="payment-section" id="paymentSection">
+            <h2>Complete Your Purchase</h2>
+            <p style="text-align: center; color: #ccc; margin-bottom: 30px; font-size: 18px;">
+                Selected: <span id="selectedProduct" style="color: #dc143c; font-weight: bold;"></span> - 
+                <span id="selectedPrice" style="color: #fff; font-weight: bold;"></span>
+            </p>
+
+            <div class="payment-methods">
+                <button class="payment-btn" id="ethBtn">
+                    <svg viewBox="0 0 256 417" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#343434" d="M127.961 0l-2.795 9.5v275.668l2.795 2.79 127.962-75.638z"/>
+                        <path fill="#8C8C8C" d="M127.962 0L0 212.32l127.962 75.639V154.158z"/>
+                        <path fill="#3C3C3B" d="M127.961 312.187l-1.575 1.92v98.199l1.575 4.6L256 236.587z"/>
+                        <path fill="#8C8C8C" d="M127.962 416.905v-104.72L0 236.585z"/>
+                        <path fill="#141414" d="M127.961 287.958l127.96-75.637-127.96-58.162z"/>
+                        <path fill="#393939" d="M0 212.32l127.96 75.638v-133.8z"/>
+                    </svg>
+                    <span>Ethereum</span>
+                </button>
+
+                <button class="payment-btn" id="btcBtn">
+                    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="16" cy="16" r="16" fill="#F7931A"/>
+                        <path fill="#FFF" d="M23.189 14.02c.314-2.096-1.283-3.223-3.465-3.975l.708-2.84-1.728-.43-.69 2.765c-.454-.114-.92-.22-1.385-.326l.695-2.783L15.596 6l-.708 2.839c-.376-.086-.746-.17-1.104-.26l.002-.009-2.384-.595-.46 1.846s1.283.294 1.256.312c.7.175.826.638.805 1.006l-.806 3.235c.048.012.11.03.18.057l-.183-.045-1.13 4.532c-.086.212-.303.531-.793.41.018.025-1.256-.313-1.256-.313l-.858 1.978 2.25.561c.418.105.828.215 1.231.318l-.715 2.872 1.727.43.708-2.84c.472.127.93.245 1.378.357l-.706 2.828 1.728.43.715-2.866c2.948.558 5.164.333 6.097-2.333.752-2.146-.037-3.385-1.588-4.192 1.13-.26 1.98-1.003 2.207-2.538zm-3.95 5.538c-.533 2.147-4.148.986-5.32.695l.95-3.805c1.172.293 4.929.872 4.37 3.11zm.535-5.569c-.487 1.953-3.495.96-4.47.717l.86-3.45c.975.243 4.118.696 3.61 2.733z"/>
+                    </svg>
+                    <span>Bitcoin</span>
+                </button>
+            </div>
+
+            <div class="address-container" id="ethAddress">
+                <div class="address-label">Send ETH to this address:</div>
+                <div class="address-box">
+                    <div class="address-text">0x11d9ED53e1299C193a053ca1E05b9000E22b7E98</div>
+                    <button class="copy-btn" onclick="copyAddress('eth')">Copy</button>
+                </div>
+                <div class="whitelist-box">
+                    <div class="whitelist-title">✅ Once Done Paying</div>
+                    <div class="whitelist-text">Join this server to claim whitelist</div>
+                    <button class="proceed-btn" onclick="redirectToWhitelist()">Join Discord Server</button>
+                    <div class="discord-link">https://discord.gg/kQYejbTfpE</div>
+                </div>
+            </div>
+
+            <div class="address-container" id="btcAddress">
+                <div class="address-label">Send BTC to this address:</div>
+                <div class="address-box">
+                    <div class="address-text">bc1qalzpafkx0w268842vx3w5r4xyc6rzrd9apyv2l</div>
+                    <button class="copy-btn" onclick="copyAddress('btc')">Copy</button>
+                </div>
+                <div class="whitelist-box">
+                    <div class="whitelist-title">✅ Once Done Paying</div>
+                    <div class="whitelist-text">Join this server to claim whitelist</div>
+                    <button class="proceed-btn" onclick="redirectToWhitelist()">Join Discord Server</button>
+                    <div class="discord-link">https://discord.gg/kQYejbTfpE</div>
+                </div>
+            </div>
+
+            <button class="back-btn" onclick="hidePayment()">← Back to Products</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>🎄 © 2024 Hound.wtf - All rights reserved 🎄</p>
+        <p style="margin-top: 10px; opacity: 0.8;">Happy Holidays!</p>
+    </footer>
+
+    <script>
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            for (let i = 0; i < 50; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.textContent = '❄';
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+        createSnowflakes();
+
+        const ethBtn = document.getElementById('ethBtn');
+        const btcBtn = document.getElementById('btcBtn');
+        const ethAddress = document.getElementById('ethAddress');
+        const btcAddress = document.getElementById('btcAddress');
+        const paymentSection = document.getElementById('paymentSection');
+
+        ethBtn.addEventListener('click', function() {
+            ethBtn.classList.add('active');
+            btcBtn.classList.remove('active');
+            ethAddress.classList.add('show');
+            btcAddress.classList.remove('show');
+        });
+
+        btcBtn.addEventListener('click', function() {
+            btcBtn.classList.add('active');
+            ethBtn.classList.remove('active');
+            btcAddress.classList.add('show');
+            ethAddress.classList.remove('show');
+        });
+
+        function showPayment(product, price) {
+            document.getElementById('selectedProduct').textContent = 
+                product === 'external' ? 'External' : 'Script Package';
+            document.getElementById('selectedPrice').textContent = '$' + price;
+            
+            document.getElementById('products').style.display = 'none';
+            document.getElementById('home').style.display = 'none';
+            paymentSection.classList.add('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function hidePayment() {
+            paymentSection.classList.remove('show');
+            document.getElementById('products').style.display = 'block';
+            document.getElementById('home').style.display = 'block';
+            ethAddress.classList.remove('show');
+            btcAddress.classList.remove('show');
+            ethBtn.classList.remove('active');
+            btcBtn.classList.remove('active');
+        }
+
+        function copyAddress(type) {
+            const addressText = type === 'eth' ? 
+                '0x11d9ED53e1299C193a053ca1E05b9000E22b7E98' :
+                'bc1qalzpafkx0w268842vx3w5r4xyc6rzrd9apyv2l';
+            
+            navigator.clipboard.writeText(addressText).then(function() {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.style.background = '#28a745';
+                
+                setTimeout(function() {
+                    btn.textContent = originalText;
+                    btn.style.background = 'linear-gradient(135deg, #dc143c 0%, #8b0000 100%)';
+                }, 2000);
+            });
+        }
+
+        function redirectToWhitelist() {
+            window.open('https://discord.gg/kQYejbTfpE', '_blank');
+        }
+
+        function redirectToSupport() {
+            window.open('https://discord.gg/7cZHmuRu', '_blank');
+        }
+
+        function showHome() {
+            paymentSection.classList.remove('show');
+            document.getElementById('products').style.display = 'none';
+            document.getElementById('home').style.display = 'block';
+            ethAddress.classList.remove('show');
+            btcAddress.classList.remove('show');
+            ethBtn.classList.remove('active');
+            btcBtn.classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showProducts() {
+            paymentSection.classList.remove('show');
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('products').style.display = 'block';
+            ethAddress.classList.remove('show');
+            btcAddress.classList.remove('show');
+            ethBtn.classList.remove('active');
+            btcBtn.classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
